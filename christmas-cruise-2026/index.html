@@ -3,7 +3,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Christmas Cruise 2026"><meta property="og:description" content="Harmony of the Seas — CocoCay and Nassau, Bahamas · December 17–23, 2026 · Jay, Becca and Aubrey">
 <meta property="og:image" content="https://dixonjaym.github.io/vacation-log/christmas-cruise-2026/img/1a189852e85c8b4f42ce1f208936c59a.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="../style.css"></head><body><header class="cover band" style="background-image:url(img/1a189852e85c8b4f42ce1f208936c59a.jpg)"><div class="wrap"><a class="home" href="../">← All trips</a><h1>Christmas Cruise 2026</h1><p>Harmony of the Seas — CocoCay and Nassau, Bahamas · December 17–23, 2026 · Jay, Becca and Aubrey</p><button type="button" class="share">Share this diary</button><div class="share-msg"></div></div></header>
+<link rel="stylesheet" href="../style.css"></head><body><header class="cover band" style="background-image:url(img/1a189852e85c8b4f42ce1f208936c59a.jpg)"><div class="wrap"><a class="home" href="../">← All trips</a><h1>Christmas Cruise 2026</h1><p>Harmony of the Seas — CocoCay and Nassau, Bahamas · December 17–23, 2026 · Jay, Becca and Aubrey</p><div class="sharebar"><a class="share" id="textLink" href="sms:&amp;body=Follow%20our%20Christmas%20Cruise%202026%20diary%3A%20https%3A//dixonjaym.github.io/vacation-log/christmas-cruise-2026/">Text this diary</a><a class="share alt" href="mailto:?subject=Christmas%20Cruise%202026&amp;body=Follow%20our%20Christmas%20Cruise%202026%20diary%3A%20https%3A//dixonjaym.github.io/vacation-log/christmas-cruise-2026/">Email this diary</a><button type="button" class="share alt" id="moreShare">More…</button></div><div class="share-msg"></div></div></header>
 <nav class="days" aria-label="Days"><a href="#2026-12-17">Day 1 · Dec 17</a><a href="#2026-12-18">Day 2 · Dec 18</a></nav><section class="day band" id="2026-12-17"><div class="wrap">
 <div class="dn">DAY 1 · THURSDAY, DECEMBER 17</div><h2>Red-eye to Orlando</h2>
 
@@ -18,9 +18,13 @@
 <div class="gal"><figure><img src="img/844df2eafdc4b5a6efac88da929e5e04.jpg" alt="Arrived at the Hilton Garden Inn Cape Canaveral" loading="lazy"><figcaption>Arrived at the Hilton Garden Inn Cape Canaveral</figcaption></figure><figure><img src="img/2fb9a884666537be440a164edbd3fe7d.jpg" alt="Hilton Garden Inn sign with J. Bird&#x27;s Island Eatery below" loading="lazy"><figcaption>Hilton Garden Inn sign with J. Bird&#x27;s Island Eatery below</figcaption></figure><figure><img src="img/f379e2805aa57435ef561dbe64fd246a.jpg" alt="J. Bird&#x27;s Island Eatery, with its toucan mascot" loading="lazy"><figcaption>J. Bird&#x27;s Island Eatery, with its toucan mascot</figcaption></figure><figure><img src="img/416d596d8d60f96502bde17821bb56fe.jpg" alt="Tiki mural with a lounging astronaut, very Space Coast" loading="lazy"><figcaption>Tiki mural with a lounging astronaut, very Space Coast</figcaption></figure><figure><img src="img/0157ecd1ce3f9698a67ac17b8d1872c6.jpg" alt="Tiki hut view over a quiet pool on a cloudy Space Coast day" loading="lazy"><figcaption>Tiki hut view over a quiet pool on a cloudy Space Coast day</figcaption></figure><figure><img src="img/930afcbea36df97b5451c71147b0e015.jpg" alt="Polished tiki bar under the thatched roof, ready for guests" loading="lazy"><figcaption>Polished tiki bar under the thatched roof, ready for guests</figcaption></figure><figure><img src="img/bac656b7850669627d710012819ebcd0.jpg" alt="Tropical patio lounge with string lights and the tiki hut" loading="lazy"><figcaption>Tropical patio lounge with string lights and the tiki hut</figcaption></figure></div>
 </div></section><footer>From Jay's Vacation Log</footer>
 <script>
-document.querySelectorAll('.share').forEach(function(btn){btn.addEventListener('click',async function(){
-  var url=location.href.split('#')[0], title=document.title, msg=btn.nextElementSibling;
-  if(navigator.share){try{await navigator.share({title:title,text:'Follow our '+title+' diary',url:url});}catch(e){}return;}
-  try{await navigator.clipboard.writeText(url);msg.textContent='Link copied — paste it into a text or email.';}catch(e){msg.textContent=url;}
-});});
+(function(){
+  var more=document.getElementById('moreShare'), msg=document.querySelector('.share-msg'), t=document.getElementById('textLink');
+  if(more)more.addEventListener('click',async function(){
+    var url=location.href.split('#')[0], title=document.title;
+    if(navigator.share){try{await navigator.share({title:title,text:'Follow our '+title+' diary',url:url});}catch(e){}return;}
+    try{await navigator.clipboard.writeText(url);msg.textContent='Link copied — paste it into a text or email.';}catch(e){msg.textContent=url;}
+  });
+  if(location.hash==='#text'&&t){history.replaceState(null,'',location.pathname);setTimeout(function(){location.href=t.href;},300);}
+})();
 </script></body></html>

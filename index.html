@@ -3,12 +3,16 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Jay&#x27;s Vacation Log"><meta property="og:description" content="Where we went, what we did, and why you should come next time.">
 <meta property="og:image" content="https://dixonjaym.github.io/vacation-log/christmas-cruise-2026/img/1a189852e85c8b4f42ce1f208936c59a.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="style.css"></head><body><header class="cover band" style="background-image:url(christmas-cruise-2026/img/1a189852e85c8b4f42ce1f208936c59a.jpg)"><div class="wrap"><h1>Jay's Vacation Log</h1><p>Where we went, what we did, and why you should come next time.</p><button type="button" class="share">Share this diary</button><div class="share-msg"></div></div></header>
+<link rel="stylesheet" href="style.css"></head><body><header class="cover band" style="background-image:url(christmas-cruise-2026/img/1a189852e85c8b4f42ce1f208936c59a.jpg)"><div class="wrap"><h1>Jay's Vacation Log</h1><p>Where we went, what we did, and why you should come next time.</p><div class="sharebar"><a class="share" id="textLink" href="sms:&amp;body=Follow%20our%20Jay%27s%20Vacation%20Log%20diary%3A%20https%3A//dixonjaym.github.io/vacation-log/">Text this diary</a><a class="share alt" href="mailto:?subject=Jay%27s%20Vacation%20Log&amp;body=Follow%20our%20Jay%27s%20Vacation%20Log%20diary%3A%20https%3A//dixonjaym.github.io/vacation-log/">Email this diary</a><button type="button" class="share alt" id="moreShare">More…</button></div><div class="share-msg"></div></div></header>
 <main class="band"><div class="cards"><a class="tc" href="christmas-cruise-2026/"><img src="christmas-cruise-2026/img/1a189852e85c8b4f42ce1f208936c59a.jpg" alt=""><div><h3>Christmas Cruise 2026</h3><p>Harmony of the Seas — CocoCay and Nassau, Bahamas · December 17–23, 2026</p></div></a></div></main><footer>From Jay's Vacation Log</footer>
 <script>
-document.querySelectorAll('.share').forEach(function(btn){btn.addEventListener('click',async function(){
-  var url=location.href.split('#')[0], title=document.title, msg=btn.nextElementSibling;
-  if(navigator.share){try{await navigator.share({title:title,text:'Follow our '+title+' diary',url:url});}catch(e){}return;}
-  try{await navigator.clipboard.writeText(url);msg.textContent='Link copied — paste it into a text or email.';}catch(e){msg.textContent=url;}
-});});
+(function(){
+  var more=document.getElementById('moreShare'), msg=document.querySelector('.share-msg'), t=document.getElementById('textLink');
+  if(more)more.addEventListener('click',async function(){
+    var url=location.href.split('#')[0], title=document.title;
+    if(navigator.share){try{await navigator.share({title:title,text:'Follow our '+title+' diary',url:url});}catch(e){}return;}
+    try{await navigator.clipboard.writeText(url);msg.textContent='Link copied — paste it into a text or email.';}catch(e){msg.textContent=url;}
+  });
+  if(location.hash==='#text'&&t){history.replaceState(null,'',location.pathname);setTimeout(function(){location.href=t.href;},300);}
+})();
 </script></body></html>
