@@ -1,3 +1,4 @@
+figure.vid{margin:22px 0 0}figure.vid video{display:block;width:100%;max-height:80vh;border-radius:12px;background:#000}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1820);--ink:light-dark(#13202a,#e8eef2);--mute:light-dark(#566874,#9fb2be);--sea:#0f5e7a;--sun:#ff6a3d;--line:light-dark(#dbe3e8,#1e3644);--card:light-dark(#f2f6f8,#112631)}
 *{box-sizing:border-box;min-width:0}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
 h1,h2,h3,.sans{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0}a{color:inherit}
